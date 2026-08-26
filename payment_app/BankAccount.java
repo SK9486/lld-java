@@ -18,7 +18,7 @@ public class BankAccount {
         this.minBalance = min;
         this.name = str;
     }
-
+        
     public void setBalance(int balance) {
         this.balance = balance;
     }
@@ -36,13 +36,11 @@ public class BankAccount {
         return name;
     }
     
-    public void pay(payMethods method,int amt){
-        method.pay(amt);
-    }
     
-}
+    
+//    public void pay(payMethods method,int amt){
+//        method.pay(amt);
+//    }
 
-abstract class payMethods{
-    BankAccount acc;
-    abstract public void pay(int amt);
+    
 }

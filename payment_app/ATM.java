@@ -9,36 +9,36 @@ package com.mycompany.payment_app;
  * @author sk-creations
  */
 public class ATM {
-    private int availabeAmt;
-    private int ATMid;
-    private int minBal;
+    private int availabeCashInMachine;
+    private int ATMId;
+    private int minAvailableCash;
 
-    public ATM(int availabeAmt, int ATMid,int min) {
-        this.availabeAmt = availabeAmt;
-        this.ATMid = ATMid;
-        this.minBal = min;
+    ATM(int availabeAmt, int ATMid,int min) {
+        this.availabeCashInMachine = availabeAmt;
+        this.ATMId = ATMid;
+        this.minAvailableCash = min;
     }
     public int getATMid() {
-        return ATMid;
+        return ATMId;
     }
 
-    public int getAvailabeAmt() {
-        return availabeAmt;
+    public int getAvailabeCashInMachine() {
+        return availabeCashInMachine;
     }
 
-    public int getMinBal() {
-        return minBal;
+    public int getMinAvailableCash() {
+        return minAvailableCash;
     }
     
 
     public void setAvailabeAmt(int availabeAmt) {
-        this.availabeAmt = availabeAmt;
+        this.availabeCashInMachine = availabeAmt;
     }
     
 //    VALIDATIONS
     public boolean validataCashAvailabiliy(int amt){
-        int rem = this.getAvailabeAmt() - amt;
-        if(rem >= this.minBal){
+        int rem = this.getAvailabeCashInMachine()- amt;
+        if(rem >= this.getMinAvailableCash()){
             System.out.println("Vaild Cash Availabilty");
             return true;
         }else{
@@ -50,7 +50,7 @@ public class ATM {
     public boolean WithDrawAmt(int amt){
         if(validataCashAvailabiliy(amt)){
             System.out.println("Amount sucessfully withDrwed from the account");
-             int rem = this.getAvailabeAmt() - amt;
+             int rem = this.getAvailabeCashInMachine() - amt;
              setAvailabeAmt(rem);
             return true;
         }else{

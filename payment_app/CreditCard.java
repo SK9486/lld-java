@@ -10,32 +10,20 @@ import java.util.Scanner;
  *
  * @author sk-creations
  */
-public class CreditCard{
-    BankAccount bankAccount;
+public class CreditCard extends PaymentMethodBase{
     private int CARD_NUMBER;
     private int CVV;
     private String ExpiryDate;
-    private int minTrans;
-    private int maxTrans;
     private boolean CCValidated;
     CreditCard(BankAccount acc,int cardNo,int cvv,String exp,int min,int max){
-        this.bankAccount = acc;
+        super(acc,min,max);
         this.CARD_NUMBER =cardNo;
         this.CVV = cvv;
         this.ExpiryDate=exp;
-        this.minTrans = min;
-        this.maxTrans = max;
+        this.CCValidated = false;
         
     }
 
-    public BankAccount getAcc() {
-        return this.bankAccount;
-    }
-
-
-    public BankAccount getBankAccount() {
-        return bankAccount;
-    }
 
     private int getCARD_NUMBER() {
         return CARD_NUMBER;
@@ -49,14 +37,7 @@ public class CreditCard{
         return ExpiryDate;
     }
 
-    public int getMaxTrans() {
-        return maxTrans;
-    }
-
-    public int getMinTrans() {
-        return minTrans;
-    }
-    public boolean getCCValidated(){
+    private boolean getCCValidated(){
         return this.CCValidated;
     }
     
@@ -67,7 +48,7 @@ public class CreditCard{
     
     
 //    @Override
-//    public void pay(int amt) {
+//    private void pay(int amt) {
 //        int rem = this.getBankAccount().getBalance() - amt;
 //        if(rem < 0 || rem < bankAccount.getMinBalance()){
 //             System.out.println("FAILED : ");
@@ -88,7 +69,7 @@ public class CreditCard{
 //        }
 //    }
 
-    public void setCCValidated(boolean CCValidated) {
+    private void setCCValidated(boolean CCValidated) {
         this.CCValidated = CCValidated;
     }
     
@@ -102,69 +83,24 @@ public class CreditCard{
         return false;
     }
     
-    private boolean validateAmt(int amt){
-        if(amt > this.bankAccount.getBalance()){
-            System.out.println("Amt should be less than balance . BALANCE : "+this.bankAccount.getBalance());
-            return false;
-        }else if(amt <= 0){
-            System.out.println("Amt should be positive");
-            return false;
-        }else{
-            System.out.println("Amt have been validated");
-            return true;
-        }
-    }
-    
-    private boolean validateMinAndMaxTrans(int amt){
-        int max = this.getMaxTrans();
-        int min = this.getMinTrans();
-        if(amt > max || amt < min){
-            System.out.println("Amt should meet up the min and max amt condtions maxAmt : "+max+" minAmt : "+min);
-            return false;
-        }
-        System.out.println("Amt min and max trans account validated");
-        return true;
-        
-    }
-    private boolean validateMinBalance(int amt){
-        int rem = this.getBankAccount().getBalance() - amt;
-        if(rem >= this.getBankAccount().getMinBalance()){
-            System.out.println("Minimum balance got evaluvated");
-            return true;
-        }else{
-            System.out.println("Minium Balance exided");
-            return false;
-        }
-    }
-    
-     public boolean validate(int amt){
-        if(this.validateAmt(amt) && this.validateMinAndMaxTrans(amt) && this.validateMinBalance(amt)){
-            System.out.println("VALIDATED SUCESSFULLY");
-            return true;
-        }else{
-            System.out.println("VALIDATION FAILED");
-            return false;
-        }
-    }
-     
-      public void pay(int amt){
-        if(this.getCCValidated()){
-            if(this.validate(amt)){
-//                All vaidation done here procide with trans
-                  transaction(amt);
-            }else{
-                System.out.println("PAYMENT FAILED FAILED");
-            }
-        }else{
-            boolean validated = false;
-            while(!validated){
-                validated = this.inputedUserDatasAndValidate();
-            }
-            pay(amt);
-        }
-       
-    }
-      public boolean inputedUserDatasAndValidate(){
+//      public void pay(int amt){
+//        if(this.getCCValidated()){
+//            if(this.validate(amt)){
+////                All vaidation done here procide with trans
+//                  transaction(amt);
+//            }else{
+//                System.out.println("PAYMENT FAILED FAILED");
+//            }
+//        }else{
+//            boolean validated = false;
+//            while(!validated){
+//                validated = this.inputedUserDatasAndValidate();
+//            }
+//            pay(amt);
+//        }
+//       
+//    }
+      private boolean inputedUserDatasAndValidate(){
          System.out.println("users CC account not yet verfied");
          Scanner sc = new Scanner(System.in);
          System.out.println("Entr yours CC no : ");
@@ -177,12 +113,20 @@ public class CreditCard{
          return this.validateUser(card_no,cvv,date);
     }
     
-    
-    private void transaction(int amt){
+    @Override
+    protected void transaction(int amt){
         int rem = this.getBankAccount().getBalance() - amt;
         this.getBankAccount().setBalance(rem);
         System.out.println("TRANSACTION COMPLETED SECCSSFULLY");
         System.out.println("BALANCE : "+this.getBankAccount().getBalance());
+    }
+    @Override
+    protected boolean authenticate() {
+        boolean validated = false;
+        while (!validated) {
+            validated = inputedUserDatasAndValidate();
+        }
+        return true;
     }
     
 }
